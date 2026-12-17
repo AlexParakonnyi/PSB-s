@@ -1,0 +1,230 @@
+(footprint "Fuseholder_5x20mm_XFCN_BLX-A_P22.30mm"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 0 -4 0)
+		(layer "F.SilkS")
+		(uuid "f26964a8-8dad-454d-a50f-25d317568b7f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "FUSE-TH_BLX-A-B"
+		(at 0 4 0)
+		(layer "F.Fab")
+		(uuid "aef8506a-5ee8-452d-9786-faa67ccaa3ce")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "9e0d2069-148e-4b39-826d-cec26ceb9d9b")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a94ada5d-8649-48c1-8072-7644b534d087")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "LCSC Part" "C41371862"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "af3f2a97-7350-4795-9982-aa8b9937fd0c")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -14.25 -5.08)
+		(end -14.25 5.08)
+		(stroke
+			(width 0.25)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "ca96a749-4c5a-4542-bd51-1c8eb963f674")
+	)
+	(fp_line
+		(start 14.25 -5.08)
+		(end -14.25 -5.08)
+		(stroke
+			(width 0.25)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "d64cf2ee-ee7f-41c8-80d4-77876a0c76b1")
+	)
+	(fp_line
+		(start 14.25 -5.08)
+		(end 14.25 5.08)
+		(stroke
+			(width 0.25)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "65011635-4956-4229-b259-d6c8a7358b35")
+	)
+	(fp_line
+		(start 14.25 5.08)
+		(end -14.25 5.08)
+		(stroke
+			(width 0.25)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "24bfc22d-7290-4d15-8937-92789c51b268")
+	)
+	(fp_circle
+		(center -14.25 5.13)
+		(end -14.22 5.13)
+		(stroke
+			(width 0.06)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "2fd8a2a1-2d76-4575-b694-429835f022ac")
+	)
+	(fp_poly
+		(pts
+			(xy 6.733997 -0.823214) (xy 6.733997 0.776732) (xy 5.434 -0.023241) (xy 6.733997 -0.823214)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "cf1dec5e-f9a6-4033-9ac7-efd5537848f8")
+	)
+	(fp_poly
+		(pts
+			(xy 9.784055 -0.223164) (xy 6.7342 -0.223164) (xy 6.7342 0.17686) (xy 9.784055 0.17686) (xy 9.784055 -0.223164)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "d494afb8-4fc3-4129-b2e2-8bb402ce506d")
+	)
+	(fp_poly
+		(pts
+			(xy 12.524969 -4.199966) (xy 13.874953 -4.199966) (xy 13.874953 4.500016) (xy 12.524969 4.500016)
+			(xy 12.524969 -4.199966)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "70408c80-b941-47d8-a913-08e590a8751f")
+	)
+	(fp_line
+		(start -14.25 -5.12)
+		(end 14.25 -5.12)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "0885ae41-9d66-4c1c-88a7-2f54618eeda6")
+	)
+	(fp_line
+		(start -14.25 5.13)
+		(end -14.25 -5.12)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "f5d1b16e-fc41-4cf7-b1f1-93c935b9fa6a")
+	)
+	(fp_line
+		(start 14.25 -5.12)
+		(end 14.25 5.13)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "6570c78a-46e7-434a-93f5-3bdebe8baf85")
+	)
+	(fp_line
+		(start 14.25 5.13)
+		(end -14.25 5.13)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "90be7151-30f6-4fb1-beb3-7047f5bd5b53")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "59835eca-bd6d-4766-9273-d0f50af645a1")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" thru_hole circle
+		(at -11.15 0)
+		(size 2.3 2.3)
+		(drill 1.500022)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "b3f4a52b-dfdd-4eaa-bb70-500a2ac30644")
+	)
+	(pad "2" thru_hole circle
+		(at 11.15 0)
+		(size 2.3 2.3)
+		(drill 1.500022)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "5593dd21-cf66-439a-aaf1-b7cb36ba0b31")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/../../lib/pcb-modules.3dshapes/Fuseholder_5x20mm_XFCN_BLX-A.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

@@ -1,0 +1,210 @@
+(footprint "L_Sunlord_SWPA4030S"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "1μH")
+	(property "Reference" "REF**"
+		(at 0 -4 0)
+		(layer "F.SilkS")
+		(uuid "c0aa64f0-ae06-4146-92e2-74b0ce96dd8a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "IND-SMD_L4.0-W4.0_SWPA4018S"
+		(at 0 4 0)
+		(layer "F.Fab")
+		(uuid "15254d55-272d-4920-80da-6056e5f7ed28")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a3a0fb69-68ee-45f4-b953-95523ded3740")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d2d1e919-82cf-4070-b71f-6ea79c1a3843")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "LCSC Part" "C42193"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "deb973a6-71f1-4f02-a683-2d9669cd0b12")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -2.08 -2.08)
+		(end 2.08 -2.08)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "1396353b-ac0e-4576-90d7-4f0425a88162")
+	)
+	(fp_line
+		(start -2.08 -2.06)
+		(end -2.08 -2.08)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "93d58ffa-5178-48bf-8107-6cfb9e52c8e9")
+	)
+	(fp_line
+		(start -2.08 2.06)
+		(end -2.08 2.08)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "9ee6ce39-2453-478a-bade-59225bd3adf1")
+	)
+	(fp_line
+		(start -2.08 2.08)
+		(end 2.08 2.08)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "b7bd4813-f393-4e64-b517-daba1b200065")
+	)
+	(fp_line
+		(start 2.08 -2.08)
+		(end 2.08 -2.06)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "4bd03e5b-8b36-4455-9e25-91cf5234b969")
+	)
+	(fp_line
+		(start 2.08 2.08)
+		(end 2.08 2.06)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "d5dbf389-5920-4338-8661-544394bbb225")
+	)
+	(fp_circle
+		(center 2 1.97)
+		(end 2.03 1.97)
+		(stroke
+			(width 0.06)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "f6bb3551-7e02-4c92-af47-033a52f63d5a")
+	)
+	(fp_line
+		(start -2 -2)
+		(end 2 -2)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "70d42240-34a2-436f-8a9d-36ca849f2f07")
+	)
+	(fp_line
+		(start -2 2)
+		(end -2 -2)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "1ef6d70c-7019-46a7-91bd-00dd7936d025")
+	)
+	(fp_line
+		(start 2 -2)
+		(end 2 2)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "dd4ee17e-4a64-4af4-add4-28c170ba7997")
+	)
+	(fp_line
+		(start 2 2)
+		(end -2 2)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "f61235cb-dc25-4106-8cca-bf69507cf64e")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "70ca748d-f245-49ca-b5ee-057b437151c7")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd rect
+		(at 1.78 0)
+		(size 2.124 3.82)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "b13e8255-d4a4-4ef2-bdb5-fb6380765402")
+	)
+	(pad "2" smd rect
+		(at -1.78 0)
+		(size 2.124 3.82)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "6b21ce1e-714a-4fc9-81a3-9f533005a945")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/../../lib/pcb-modules.3dshapes/L_Sunlord_SWPA4030S.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 270)
+		)
+	)
+)
