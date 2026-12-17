@@ -8,15 +8,16 @@ from kit import LIB, R0603, R0805, R1206, C0603, C0805, C1206, TP15, TPX, NOBOM,
 
 NAME = "charger-dc"
 TITLE = "charger-dc: зарядка 2S–4S от блока 12–24 В, 2 А"
-REV = "0.2"
-DATE = "2026-12-07"
+REV = "0.3"
+DATE = "2026-12-17"
 SOURCE = "Расчёты — docs/architecture.md, раздел 6; даташит TI SLUS892D (BQ24610)"
 PAPER = "A3"
 
 HDR5 = "Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical"
 XH3 = "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical"
 TB2 = f"{LIB}:TerminalBlock_Kefa_KF301-5.0-2P_P5.00mm"
-QFN24 = "Package_DFN_QFN:VQFN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm_ThermalVias"    # TI RGE0024B: pad 2.45 mm
+# TI RGE0024B: pad 2.45 mm; KiCad footprint with a 3D model that exists; heat vias are in board.py
+QFN24 = f"{LIB}:VQFN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm"
 SO8 = "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
 LED_FP = "LED_SMD:LED_0603_1608Metric"
 LEDX = {"ref_at": (-2.6, -1.0, "left"), "val_at": (-2.6, 1.0, "left")}
@@ -132,7 +133,7 @@ PARTS = [
     ("J3", "Connector:Screw_Terminal_01x02", "OUT (SYS)", TB2, "C474881", 48, 146, 0,
      {"1": "SYS", "2": "GND"}, {}),
     ("J4", "Connector_Generic:Conn_01x05", "CTRL", HDR5, "", 72, 146, 0,
-     {"1": "STAT1", "2": "STAT2", "3": "PG", "4": "CE", "5": "GND"}, NOBOM),
+     {"1": "STAT2", "2": "PG", "3": "STAT1", "4": "CE", "5": "GND"}, NOBOM),
     ("TP1", "Connector:TestPoint", "VIN", TP15, "", 96, 148, 0, {"1": "VIN"}, TPX),
     ("TP2", "Connector:TestPoint", "SYS", TP15, "", 102, 148, 0, {"1": "SYS"}, TPX),
     ("TP3", "Connector:TestPoint", "BAT", TP15, "", 108, 148, 0, {"1": "BAT"}, TPX),
