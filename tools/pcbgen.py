@@ -27,7 +27,8 @@ board.py (only SIZE and PLACE are required):
     DEFAULT = (0.2, 0.2)                     default track width, clearance
     TRACKS = [("VIN", "F", 0.5, ["J1.1", (10, 12), "C1.1"])]
     VIAS = [("GND", 10.0, 12.0)]             optionally + diameter, drill (default 0.6 / 0.3)
-    ZONES = [("GND", "B", None, {})]         copper pour: net, layer F/B/In1/In2, rectangle or None (whole board),
+    ZONES = [("GND", "B", None, {})]         copper pour: net, layer F/B/In1/In2, rectangle, list of corner points
+                                             or None (whole board),
                                              options clearance, min, gap, spoke, solid (no thermal reliefs)
     KEEPOUTS = [("SLOT", (x0, y0, x1, y1), "*", "tvz")]    rule area: layers ("*" - every copper layer, or a set
                                              like "FB", "FIn1"), bans (t tracks, v vias, z fills, f footprints,
@@ -393,7 +394,8 @@ def add_copper(c, board):
         z.SetAssignedPriority(opt.get("priority", 0))
         ol = z.Outline()
         ol.NewOutline()
-        for x, y in box(r or (0, 0, c.w, c.h)):
+        r = r or (0, 0, c.w, c.h)
+        for x, y in (r if isinstance(r[0], (tuple, list)) else box(r)):
             v = c.K(x, y)
             ol.Append(v.x, v.y)
         board.Add(keep(z))

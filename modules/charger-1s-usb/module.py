@@ -7,13 +7,13 @@ from kit import LIB, C0603, C0805, R0603, HDR3, TP15, TPX, NOBOM, SIDE, c, flag,
 
 NAME = "charger-1s-usb"
 TITLE = "charger-1s-usb: зарядка 1S от USB-C 5 В, до 2 А"
-REV = "0.2"
-DATE = "2026-12-07"
+REV = "0.3"
+DATE = "2026-12-17"
 SOURCE = "Расчёты — docs/architecture.md, раздел 6; даташит TI SLUSDF7A (BQ25616)"
 
 HDR6 = "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical"
 XH4 = "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical"
-QFN24 = "Package_DFN_QFN:Texas_RTW_WQFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm_ThermalVias"
+QFN24 = "Package_DFN_QFN:Texas_RTW_WQFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm"      # heat vias 0.6 / 0.3 are in board.py (the KiCad variant has 0.2 mm holes)
 SOT236 = "Package_TO_SOT_SMD:SOT-23-6"
 LED_FP = "LED_SMD:LED_0603_1608Metric"
 LEDX = {"ref_at": (-2.6, -1.0, "left"), "val_at": (-2.6, 1.0, "left")}
@@ -78,13 +78,14 @@ PARTS = [
     ("J3", "Connector_Generic:Conn_01x03", "OUT", HDR3, "", 212, 66, 0,
      {"1": "VBUS", "2": "SYS", "3": "GND"}, NOBOM),
     ("J4", "Connector_Generic:Conn_01x06", "CTRL", HDR6, "", 212, 86, 0,
-     {"1": "STAT", "2": "PG", "3": "CE", "4": "DP", "5": "DM", "6": "GND"}, NOBOM),
+     {"1": "CE", "2": "PG", "3": "STAT", "4": "DP", "5": "DM", "6": "GND"}, NOBOM),
     ("TP1", "Connector:TestPoint", "VBUS", TP15, "", 170, 92, 0, {"1": "VBUS"}, TPX),
     ("TP2", "Connector:TestPoint", "SYS", TP15, "", 176, 92, 0, {"1": "SYS"}, TPX),
     ("TP3", "Connector:TestPoint", "BAT", TP15, "", 182, 92, 0, {"1": "BAT"}, TPX),
     ("TP4", "Connector:TestPoint", "REGN", TP15, "", 188, 92, 0, {"1": "REGN"}, TPX),
     ("TP5", "Connector:TestPoint", "GND", TP15, "", 194, 92, 0, {"1": "GND"}, TPX),
     ("TP6", "Connector:TestPoint", "GND", TP15, "", 200, 92, 0, {"1": "GND"}, TPX),
+    ("TP7", "Connector:TestPoint", "BM", TP15, "", 164, 92, 0, {"1": "BM"}, TPX),
 ]
 
 NOTES = [
