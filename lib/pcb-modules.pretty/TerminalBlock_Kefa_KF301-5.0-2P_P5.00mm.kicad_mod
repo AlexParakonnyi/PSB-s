@@ -287,7 +287,7 @@
 	(pad "1" thru_hole circle
 		(at -2.5 0)
 		(size 2.2 2.2)
-		(drill 1.399998)
+		(drill 1.3)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(uuid "9f09dcf1-f565-49fc-975c-49fa0b8d393a")
@@ -295,7 +295,7 @@
 	(pad "2" thru_hole circle
 		(at 2.5 0)
 		(size 2.2 2.2)
-		(drill 1.399998)
+		(drill 1.3)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(uuid "9d8479f5-5e45-46c6-8b2e-622cf2079a55")

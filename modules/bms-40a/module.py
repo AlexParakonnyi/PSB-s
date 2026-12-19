@@ -24,7 +24,7 @@ DX = {"ref_at": (-2.6, -1.0, "left"), "val_at": (-2.6, 1.0, "left")}
 ICX = {"ref_at": (-6.0, -18.5, None), "val_at": (7.0, -18.5, None)}
 QX = {"ref_at": (13.0, -2.0, None), "val_at": (18.0, 1.0, None)}
 C1U = "C15849"                 # 1 uF 50 V X5R 0603
-C100N = "C53084449"            # 100 nF 50 V X7R 0603
+C100N = "C14663"               # 100 nF 50 V X7R 0603 (Basic)
 
 
 def rr(ref, val, lcsc, x, y, n1, n2, fp=R0603):

@@ -4,12 +4,12 @@ BQ24610 (TI): 600 kHz synchronous buck charge controller with external FETs.  Th
 from the supply through Q1/Q2 while it is present, from the pack through Q3 when it is not.
 Values checked against TI SLUS892D (docs/architecture.md, 6).
 """
-from kit import LIB, R0603, R0805, R1206, C0603, C0805, C1206, TP15, TPX, NOBOM, SIDE, SJ_OPEN, c, flag, r
+from kit import LIB, C0402, R0603, R0805, R1206, C0603, C0805, C1206, TP15, TPX, NOBOM, SIDE, SJ_OPEN, c, flag, r
 
 NAME = "charger-dc"
 TITLE = "charger-dc: зарядка 2S–4S от блока 12–24 В, 2 А"
-REV = "0.3"
-DATE = "2026-12-17"
+REV = "0.4"
+DATE = "2026-12-18"
 SOURCE = "Расчёты — docs/architecture.md, раздел 6; даташит TI SLUS892D (BQ24610)"
 PAPER = "A3"
 
@@ -24,7 +24,7 @@ LEDX = {"ref_at": (-2.6, -1.0, "left"), "val_at": (-2.6, 1.0, "left")}
 ICX = {"ref_at": (-8.0, -27.0, None), "val_at": (9.0, -27.0, None)}
 PF = {"ref_at": (-8.0, -6.5, None), "val_at": (-9.5, 6.5, None)}
 NF = {"ref_at": (0, -8.0, None), "val_at": (0, 8.0, None)}
-C100N = "C53084449"            # 100 nF 50 V X7R 0603
+C100N = "C14663"               # 100 nF 50 V X7R 0603 (Basic)
 C1U = "C15849"                 # 1 uF 50 V X5R 0603
 C10U = "C13585"                # 10 uF 50 V X5R 1206
 C10X7 = "C5449000"             # 10 uF 50 V X7R 1206 (battery side: holds capacitance under DC bias)
@@ -47,14 +47,16 @@ def pfet(ref, x, y, s, g, d, val="AO4485", lcsc="C51499"):
 PARTS = [
     # ---- supply input, reverse-blocking and input FETs, input current sense ---------------------------------
     ("J1", "Connector:Screw_Terminal_01x02", "DC IN 12-24V", TB2, "C474881", 24, 46, 0,
-     {"1": "VIN", "2": "GND"}, {}),
-    rr("R1", "2", "C17942", 40, 46, "VIN", "SNB", fp=R1206),
+     {"1": "VRAW", "2": "GND"}, {}),
+    ("F1", "Device:Fuse", "5A 0451005", f"{LIB}:Fuse_2410_6125Metric", "C48467", 32, 40, 0,
+     {"1": "VRAW", "2": "VIN"}, SIDE),
+    rr("R1", "2", "C17942", 45, 46, "VIN", "SNB", fp=R1206),
     cc("C1", "2.2uF 50V", "C125847", 52, 46, "SNB", "GND", fp=C0805),
     # Q1 blocks a reversed supply: sees VIN + battery, so 60 V (AO4421, same pinout as AO4485)
     pfet("Q1", 72, 46, "CS", "ACG", "VIN", val="AO4421 60V", lcsc="C33484"),
     pfet("Q2", 96, 46, "CS", "ACG", "ACP"),
     rr("R2", "10m 1W", "C601097", 116, 46, "ACP", "SYS", fp=R1206),
-    cc("C2", "100nF", C100N, 130, 46, "ACP", "SYS"),
+    cc("C2", "100nF", C100N, 130, 46, "ACP", "SYS"),                  # filter on the pair, half way to U1
     cc("C3", "100nF", C100N, 142, 46, "ACP", "GND"),
     cc("C4", "10uF 50V", C10U, 154, 46, "SYS", "GND", fp=C1206),
     cc("C5", "10uF 50V", C10U, 168, 46, "SYS", "GND", fp=C1206),
@@ -81,8 +83,9 @@ PARTS = [
     # ---- temperature window, safety timer -----------------------------------------------------------------
     rr("R13", "9.31k", "C23126", 24, 100, "VREF", "TSN"),
     rr("R14", "430k", "C25969", 36, 100, "TSN", "GND"),
-    ("TH1", "Device:Thermistor_NTC", "10k B3435", R0603, "C13564", 48, 100, 0,
-     {"1": "TSN", "2": "GND"}, SIDE),
+    # TH1 is not fitted: on the board it measures the board, not the pack (external NTC on J2.2)
+    ("TH1", "Device:Thermistor_NTC", "DNP 10k B3435", R0603, "", 48, 100, 0,
+     {"1": "TSN", "2": "GND"}, {"side": True, "bom": False}),
     rr("R15", "100", "C22775", 64, 100, "TSN", "TS"),
     cc("C9", "100nF", C100N, 76, 100, "TS", "GND"),
     cc("C10", "56nF", "C1629", 90, 100, "TTC", "GND"),
@@ -104,19 +107,21 @@ PARTS = [
     ("L1", "Device:L", "6.8uH 3A", "Inductor_SMD:L_Sunlord_SWPA6045S", "C57254", 250, 78, 0,
      {"1": "PH", "2": "SRP"}, SIDE),
     rr("R20", "10m 1W", "C601097", 264, 78, "SRP", "BAT", fp=R1206),
-    cc("C14", "100nF", C100N, 278, 78, "SRP", "BAT"),
+    c("C14", "100nF 50V", "C307331", 278, 78, "SRP", "BAT"),          # filter at U1 pins 13-14
     cc("C15", "100nF", C100N, 290, 78, "SRP", "GND"),
-    # 4 x 10 uF X7R: output L-C resonance must stay within 12-17 kHz (TI SLUS892D, 10.2.1.2.3)
+    # 3 x 10 uF X7R: output L-C resonance must stay within 12-17 kHz (TI SLUS892D, 10.2.1.2.3)
     cc("C16", "10uF 50V X7R", C10X7, 302, 78, "BAT", "GND", fp=C1206),
     cc("C17", "10uF 50V X7R", C10X7, 190, 104, "BAT", "GND", fp=C1206),
     cc("C18", "10uF 50V X7R", C10X7, 200, 146, "BAT", "GND", fp=C1206),
-    cc("C19", "10uF 50V X7R", C10X7, 218, 146, "BAT", "GND", fp=C1206),
+    # C19 not fitted: with 3 x 10 uF the L-C resonance stays in 12-17 kHz for 2S as well as 4S
+    ("C19", "Device:C", "DNP 10uF 50V", C1206, "", 218, 146, 0, {"1": "BAT", "2": "GND"}, {"side": True, "bom": False}),
+    cc("C21", "100nF", C100N, 302, 104, "SYS", "GND"),                 # at the Q4 drain: high-frequency loop
     # ---- battery FET ----------------------------------------------------------------------------------------
     pfet("Q3", 212, 104, "SYS", "BG", "BAT"),
     # ---- input surge: electrolytic damps the hot-plug ringing, TVS clamps what is left --------------------
     ("C20", "Device:C_Polarized", "47uF 50V", "Capacitor_SMD:CP_Elec_6.3x7.7", "C2887275", 236, 146, 0,
      {"1": "VIN", "2": "GND"}, SIDE),
-    ("D5", "Device:D_Zener", "SMBJ26A", "Diode_SMD:D_SMB", "C123820", 252, 146, 90,
+    ("D5", "Device:D_Zener", "SMBJ26A", "Diode_SMD:D_SMB", "C123820", 260, 146, 90,
      {"1": "VIN", "2": "GND"}, LEDX),
     rr("R21", "100k", R100K, 228, 104, "SYS", "BG"),
     rr("R22", "1k", "C21190", 240, 104, "BATDRV", "BG"),
@@ -129,7 +134,9 @@ PARTS = [
     ("D4", "Device:LED", "green PWR", LED_FP, "C12624", 290, 114, 90, {"1": "PG", "2": "LA3"}, LEDX),
     # ---- connectors, test pads ------------------------------------------------------------------------------
     ("J2", "Connector_Generic:Conn_01x03", "BATTERY", XH3, "C144394", 24, 146, 0,
-     {"1": "BAT", "2": "TSN", "3": "GND"}, {}),
+     {"1": "BATP", "2": "TSN", "3": "GND"}, {}),
+    ("F2", "Device:Fuse", "5A 0451005", f"{LIB}:Fuse_2410_6125Metric", "C48467", 42, 136, 0,
+     {"1": "BATP", "2": "BAT"}, SIDE),
     ("J3", "Connector:Screw_Terminal_01x02", "OUT (SYS)", TB2, "C474881", 48, 146, 0,
      {"1": "SYS", "2": "GND"}, {}),
     ("J4", "Connector_Generic:Conn_01x05", "CTRL", HDR5, "", 72, 146, 0,
@@ -151,6 +158,7 @@ PARTS = [
 NOTES = [
     (14, 14, 2.0, "charger-dc: зарядка батареи 2S / 3S / 4S Li-ion от блока 12–24 В, 2 А, нагрузка работает во время зарядки"),
     (14, 18, 1.27,
+     "F1 5 А — вход блока, F2 5 А — плюс батареи. Переполюсовка блока: ток идёт через D5, F1 сгорает (заменить F1). Разъём батареи XH — до 2,5 А длительно.\n"
      "Нагрузку подключать к OUT (SYS), до 3 А: есть блок — питание от блока через Q1/Q2, нет блока — от батареи через Q3. Переключает сама микросхема.\n"
      "Нагрузку больше 3 А брать прямо с платы защиты батареи; но нагрузка параллельно батарее выше 0,2 А не даёт заряду закончиться (через ≈ 5 ч — ошибка по времени).\n"
      "Блок должен быть выше полной батареи минимум на 2 В: 12 В — только 2S (8,3 В); 3S (12,4 В) — от 15 В; 4S (16,5 В) — от 19 В. Предел входа 26 В (TVS D5).\n"
@@ -163,9 +171,12 @@ NOTES = [
      "Делитель R16…R19 — резисторы 0,1 %: с 1 % напряжение доходило бы до 4,22 В на ячейку, выше порога bms-40a.\n"
      "Заряд до 4,13 В на ячейку (R16 294 кОм) — под порог перезаряда 4,20 В платы защиты bms-40a; для 4,20 В на ячейку R16 = 300 кОм.\n"
      "Балансировки и защиты ячеек на плате нет — батарея подключается через плату защиты (bms-40a). Зарядник даёт общий ток и общее напряжение.\n"
-     "TH1 — датчик на плате: заряд при ≈ 0…45 °C. Внешний датчик 10 кОм B3435 — на средний контакт разъёма батареи, тогда TH1 не ставить.\n"
+     "Датчик температуры обязателен и стоит у ячеек: 10 кОм B3435 между средним контактом разъёма батареи и землёй; заряд при ≈ 0…45 °C. Без датчика заряда нет.\n"
+     "TH1 на плате не ставится: плата нагревается на 15–50 °C и останавливала бы заряд. Для проверки на столе — резистор 10 кОм вместо датчика.\n"
+     "C19 не ставится: с тремя 10 мкФ резонанс выхода 12–17 кГц и для 2S, и для 4S. Ток входа R11 2,99 А общий: при нагрузке 3 А заряда почти нет.\n"
      "CE: R12 держит заряд разрешённым; 0 на выводе CE разъёма CTRL запрещает заряд (обесточенный контроллер на CTRL тоже прижимает CE). C10 56 нФ — предельное время заряда ≈ 5 ч.\n"
      "STAT1, STAT2, PG на разъёме CTRL — открытый сток: низкий уровень — активно; подтяжку к 3,3 В ставит контроллер. Светодиоды питаются от REGN (6 В) и при CE = 0 погашены все.\n"
      "D2 (красный) — идёт заряд; D3 (зелёный) — заряд окончен; оба погашены — ошибка, перегрев или нет батареи; D4 — блок питания в норме.\n"
-     "R1 + C1, C20 и D5 гасят выброс при подключении блока «на горячую». Q1 (60 В) не даёт батарее питать вход и защищает от переполюсовки блока: на нём напряжение блока плюс батареи."),
+     "R1 + C1, C20 и D5 гасят выброс при подключении блока «на горячую». Q1 (60 В) не даёт батарее питать вход: на нём напряжение блока плюс батареи.\n"
+     "Q4 при 24 В греется сильнее всего (≈ 0,7–1,2 Вт): на первом образце измерить его температуру и выброс на PH. Порог защиты по току (≥ 5 А) выше насыщения L1 (4,3 А)."),
 ]

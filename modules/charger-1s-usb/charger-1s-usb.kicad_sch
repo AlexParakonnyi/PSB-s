@@ -6,8 +6,8 @@
 	(paper "A4")
 	(title_block
 		(title "charger-1s-usb: зарядка 1S от USB-C 5 В, до 2 А")
-		(date "2026-12-17")
-		(rev "0.3")
+		(date "2026-12-18")
+		(rev "0.4")
 		(comment 1 "Генерируется tools/schgen.py из module.py — правки вносить в module.py")
 		(comment 2 "Расчёты — docs/architecture.md, раздел 6; даташит TI SLUSDF7A (BQ25616)")
 	)
@@ -1022,6 +1022,504 @@
 						)
 					)
 					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Power_Protection:USBLC6-2SC6"
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at 0.635 5.715 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "USBLC6-2SC6"
+				(at 0.635 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
+				(at 1.27 -6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+					(justify left)
+				)
+			)
+			(property "Datasheet" "https://www.st.com/resource/en/datasheet/usblc6-2.pdf"
+				(at 1.27 -8.255 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Description" "Very low capacitance ESD protection diode, 2 data-line, SOT-23-6"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "usb ethernet video"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "SOT?23*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "USBLC6-2SC6_0_0"
+				(circle
+					(center -1.524 0)
+					(radius 0.0001)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center -0.508 2.032)
+					(radius 0.0001)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center -0.508 -4.572)
+					(radius 0.0001)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0.508 2.032)
+					(radius 0.0001)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0.508 -4.572)
+					(radius 0.0001)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 1.524 -2.54)
+					(radius 0.0001)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "USBLC6-2SC6_0_1"
+				(polyline
+					(pts
+						(xy -2.54 0)
+						(xy 2.54 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.54 -2.54)
+						(xy 2.54 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.032 0.508)
+						(xy -1.016 0.508)
+						(xy -1.524 1.524)
+						(xy -2.032 0.508)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.032 -3.048)
+						(xy -1.016 -3.048)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.016 1.524)
+						(xy -2.032 1.524)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.016 -4.064)
+						(xy -2.032 -4.064)
+						(xy -1.524 -3.048)
+						(xy -1.016 -4.064)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.508 -1.143)
+						(xy -0.508 -0.762)
+						(xy 0.508 -0.762)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54)
+						(xy -0.508 2.032)
+						(xy 0.508 2.032)
+						(xy 0 1.524)
+						(xy 0 -4.064)
+						(xy -0.508 -4.572)
+						(xy 0.508 -4.572)
+						(xy 0 -5.08)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.508 -1.778)
+						(xy -0.508 -1.778)
+						(xy 0 -0.762)
+						(xy 0.508 -1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.016 1.524)
+						(xy 2.032 1.524)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.016 -3.048)
+						(xy 2.032 -3.048)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.032 0.508)
+						(xy 1.016 0.508)
+						(xy 1.524 1.524)
+						(xy 2.032 0.508)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.032 -4.064)
+						(xy 1.016 -4.064)
+						(xy 1.524 -3.048)
+						(xy 2.032 -4.064)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "USBLC6-2SC6_1_1"
+				(rectangle
+					(start -2.54 2.794)
+					(end 2.54 -5.334)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.508 2.032)
+						(xy -1.524 2.032)
+						(xy -1.524 -4.572)
+						(xy -0.508 -4.572)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.508 -4.572)
+						(xy 1.524 -4.572)
+						(xy 1.524 2.032)
+						(xy 0.508 2.032)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "I/O1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -7.62 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 2.54)
+					(name "I/O2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 -2.54 180)
+					(length 2.54)
+					(name "I/O2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 5.08 270)
+					(length 2.54)
+					(name "VBUS"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.54)
+					(name "I/O1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2505,6 +3003,159 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Device:Fuse"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "F"
+				(at 2.032 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Fuse"
+				(at -1.905 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at -1.778 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Fuse"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "fuse"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "*Fuse*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Fuse_0_1"
+				(rectangle
+					(start -0.762 -2.54)
+					(end 0.762 2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54)
+						(xy 0 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Fuse_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Battery_Management:DW01A"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -3730,6 +4381,29 @@
 	(label "VBUS" (at 88.9 49.53 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "35691d7b-6ccc-5446-a427-1959034a8d67"))
 	(wire (pts (xy 88.9 59.69) (xy 88.9 62.23)) (stroke (width 0) (type default)) (uuid "32e24c1b-887c-527e-8359-87b30a00df00"))
 	(label "GND" (at 88.9 62.23 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "846b9117-7e08-5739-b121-5b103bd0fa9e"))
+	(symbol (lib_id "Power_Protection:USBLC6-2SC6") (at 76.2 86.36 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "357b4955-c3cb-58d2-9455-d5c3ca8debad")
+		(property "Reference" "U3" (at 80.2 82.36 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "USBLC6-2SC6" (at 80.2 91.36 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6" (at 76.2 86.36 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 76.2 86.36 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "" (at 76.2 86.36 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "LCSC" "C2687116" (at 76.2 86.36 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "charger-1s-usb" (path "/3967a252-07af-550a-be66-587cec0092ef" (reference "U3") (unit 1))))
+	)
+	(wire (pts (xy 71.12 86.36) (xy 68.58 86.36)) (stroke (width 0) (type default)) (uuid "747e4050-0617-5faf-9ea1-31148f5388d4"))
+	(label "DP" (at 68.58 86.36 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "a6faa324-f27c-5fd2-89da-402da65e4dca"))
+	(wire (pts (xy 76.2 93.98) (xy 76.2 96.52)) (stroke (width 0) (type default)) (uuid "bb2eeaed-ca0a-5437-aa37-b59407a20ae3"))
+	(label "GND" (at 76.2 96.52 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "f06846d9-63ab-5263-81d5-4e191e8b63e1"))
+	(wire (pts (xy 71.12 88.9) (xy 68.58 88.9)) (stroke (width 0) (type default)) (uuid "1154a933-08af-57fc-8284-3aa0edf34510"))
+	(label "DM" (at 68.58 88.9 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "38ed5fa6-b416-5657-b4f1-bf9be88218c5"))
+	(wire (pts (xy 81.28 88.9) (xy 83.82 88.9)) (stroke (width 0) (type default)) (uuid "be103f88-7952-53e3-bc0d-c3d7d1448549"))
+	(label "DM" (at 83.82 88.9 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "a63abdb5-9d7d-52ef-a502-3108b6ba9a97"))
+	(wire (pts (xy 76.2 81.28) (xy 76.2 78.74)) (stroke (width 0) (type default)) (uuid "a4ce0682-5069-50ed-b5ad-22a67444bb74"))
+	(label "VBUS" (at 76.2 78.74 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "9185565a-e53a-5a79-a69c-e2eaef6d789d"))
+	(wire (pts (xy 81.28 86.36) (xy 83.82 86.36)) (stroke (width 0) (type default)) (uuid "5d75fda6-edd1-5ac6-93c7-e3df58b162c2"))
+	(label "DP" (at 83.82 86.36 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "8e14c9ad-b7fa-5a11-9eeb-77571162ba88"))
 	(symbol (lib_id "pcb-modules:BQ25616RTWR") (at 132.08 78.74 0) (unit 1)
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "f168cd1e-83ff-566d-a883-7db581c6dd61")
@@ -3869,7 +4543,7 @@
 		(uuid "12e329b0-6308-5240-a298-7231a2f0f5a0")
 		(property "Reference" "L1" (at 222.98 54.88 0) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Value" "1uH 4A" (at 222.98 56.88 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Footprint" "pcb-modules:L_Sunlord_SWPA4030S" (at 220.98 55.88 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Inductor_SMD:L_Sunlord_SWPA4030S" (at 220.98 55.88 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 220.98 55.88 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Description" "" (at 220.98 55.88 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "LCSC" "C42193" (at 220.98 55.88 0) (hide yes) (effects (font (size 1.27 1.27))))
@@ -3999,21 +4673,20 @@
 	(label "TS" (at 226.06 77.47 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c56b4a68-feb3-596a-85fd-6715f3dde216"))
 	(wire (pts (xy 226.06 87.63) (xy 226.06 90.17)) (stroke (width 0) (type default)) (uuid "be156ec3-eb9d-5d23-a318-15a6e7ac5716"))
 	(label "GND" (at 226.06 90.17 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "aea6389d-07a2-5c76-b9cc-af45d9283563"))
-	(symbol (lib_id "Device:Thermistor_NTC") (at 241.3 83.82 0) (unit 1)
-		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+	(symbol (lib_id "Device:Thermistor_NTC") (at 237.49 83.82 0) (unit 1)
+		(exclude_from_sim no) (in_bom no) (on_board yes) (dnp no)
 		(uuid "7a2014d5-386e-5e02-a07a-adfe7d900a3f")
-		(property "Reference" "TH1" (at 243.3 82.82 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Value" "10k B3435" (at 243.3 84.82 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 241.3 83.82 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Datasheet" "" (at 241.3 83.82 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Description" "" (at 241.3 83.82 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "LCSC" "C13564" (at 241.3 83.82 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Reference" "TH1" (at 239.49 82.82 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "DNP 10k B3435" (at 239.49 84.82 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 237.49 83.82 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 237.49 83.82 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "" (at 237.49 83.82 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(instances (project "charger-1s-usb" (path "/3967a252-07af-550a-be66-587cec0092ef" (reference "TH1") (unit 1))))
 	)
-	(wire (pts (xy 241.3 80.01) (xy 241.3 77.47)) (stroke (width 0) (type default)) (uuid "d962f543-fb11-5239-8212-0bd0bf6c65be"))
-	(label "TS" (at 241.3 77.47 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "5fac91f8-ee18-5a26-8222-05fc05856851"))
-	(wire (pts (xy 241.3 87.63) (xy 241.3 90.17)) (stroke (width 0) (type default)) (uuid "e3e481e2-3c95-59ae-99ff-190df344bc9d"))
-	(label "GND" (at 241.3 90.17 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "6b6f7231-bdad-53ea-b0ca-e9824d1e932a"))
+	(wire (pts (xy 237.49 80.01) (xy 237.49 77.47)) (stroke (width 0) (type default)) (uuid "d962f543-fb11-5239-8212-0bd0bf6c65be"))
+	(label "TS" (at 237.49 77.47 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "5fac91f8-ee18-5a26-8222-05fc05856851"))
+	(wire (pts (xy 237.49 87.63) (xy 237.49 90.17)) (stroke (width 0) (type default)) (uuid "e3e481e2-3c95-59ae-99ff-190df344bc9d"))
+	(label "GND" (at 237.49 90.17 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "6b6f7231-bdad-53ea-b0ca-e9824d1e932a"))
 	(symbol (lib_id "Device:R") (at 172.72 111.76 0) (unit 1)
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "0d265ab0-76bd-5233-9ace-eac14e94ebe9")
@@ -4086,13 +4759,28 @@
 		(instances (project "charger-1s-usb" (path "/3967a252-07af-550a-be66-587cec0092ef" (reference "J2") (unit 1))))
 	)
 	(wire (pts (xy 27.94 129.54) (xy 25.4 129.54)) (stroke (width 0) (type default)) (uuid "6764851f-2b33-579f-bde8-055823d265ec"))
-	(label "BAT" (at 25.4 129.54 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "c95b5ce3-cf6a-5f63-a35d-a8fec6311d67"))
+	(label "BATP" (at 25.4 129.54 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "c95b5ce3-cf6a-5f63-a35d-a8fec6311d67"))
 	(wire (pts (xy 27.94 132.08) (xy 25.4 132.08)) (stroke (width 0) (type default)) (uuid "22672a77-8cc3-58a6-ab53-9e9de3ff5e54"))
 	(label "TS" (at 25.4 132.08 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "31b7c8a2-53b9-5187-b72f-9e1fcd29e573"))
 	(wire (pts (xy 27.94 134.62) (xy 25.4 134.62)) (stroke (width 0) (type default)) (uuid "49e299c2-8ccc-5730-beb1-1eed5fa1df54"))
 	(label "GND" (at 25.4 134.62 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "145f6cce-8e09-5ad0-a721-d4fa96ac6499"))
 	(wire (pts (xy 27.94 137.16) (xy 25.4 137.16)) (stroke (width 0) (type default)) (uuid "1a0971db-cc93-5da3-b421-a666d2a0ba67"))
 	(label "BM" (at 25.4 137.16 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "d734b877-4a90-5073-b618-1b5ea772d0ea"))
+	(symbol (lib_id "Device:Fuse") (at 45.72 121.92 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "65af99c0-7e0e-5656-86be-fbc2350d63c9")
+		(property "Reference" "F1" (at 47.72 120.92 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "5A 0466005" (at 47.72 122.92 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Fuse:Fuse_1206_3216Metric" (at 45.72 121.92 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 45.72 121.92 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "" (at 45.72 121.92 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "LCSC" "C57525" (at 45.72 121.92 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "charger-1s-usb" (path "/3967a252-07af-550a-be66-587cec0092ef" (reference "F1") (unit 1))))
+	)
+	(wire (pts (xy 45.72 118.11) (xy 45.72 115.57)) (stroke (width 0) (type default)) (uuid "af326682-5fc7-5bf8-a83c-f414d8881cd6"))
+	(label "BATP" (at 45.72 115.57 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "af846371-1a03-5d43-8ec3-b8186f3cc3f5"))
+	(wire (pts (xy 45.72 125.73) (xy 45.72 128.27)) (stroke (width 0) (type default)) (uuid "6c1e037a-a700-5b0d-a647-b6d520f7b16f"))
+	(label "BAT" (at 45.72 128.27 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "ba6ca5a6-99f3-5fa6-b8ab-4386bc4cd2db"))
 	(symbol (lib_id "Device:R") (at 63.5 121.92 0) (unit 1)
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "673964d1-a980-5a35-9fda-0e351dfad05c")
@@ -4112,11 +4800,11 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "758bc9b7-7b2e-5983-a914-be3b056728c9")
 		(property "Reference" "C9" (at 78.2 120.92 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Value" "100nF" (at 78.2 122.92 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "100nF 50V" (at 78.2 122.92 0) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 76.2 121.92 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 76.2 121.92 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Description" "" (at 76.2 121.92 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "LCSC" "C53084447" (at 76.2 121.92 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "LCSC" "C307331" (at 76.2 121.92 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(instances (project "charger-1s-usb" (path "/3967a252-07af-550a-be66-587cec0092ef" (reference "C9") (unit 1))))
 	)
 	(wire (pts (xy 76.2 118.11) (xy 76.2 115.57)) (stroke (width 0) (type default)) (uuid "7a79b41d-de74-5643-a22d-ad0a49804297"))
@@ -4330,8 +5018,8 @@
 	(wire (pts (xy 208.28 116.84) (xy 208.28 119.38)) (stroke (width 0) (type default)) (uuid "191057f0-8d48-5fb8-a6b7-e833bb72ca30"))
 	(label "BM" (at 208.28 119.38 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "355b2618-25eb-53cc-b91b-469014ece449"))
 	(text "charger-1s-usb: зарядка одной ячейки Li-ion от USB-C 5 В, до 2 А, нагрузка работает во время зарядки" (exclude_from_sim no) (at 17.78 17.78 0) (effects (font (size 2.0 2.0)) (justify left top)) (uuid "36947bc7-7159-59ab-a7de-01962f0ccfb2"))
-	(text "Нагрузку подключать к SYS (3,5–4,4 В), не к аккумулятору: зарядник сам делит ток источника между нагрузкой и ячейкой.\nТок заряда: I = 677 / R3. 340 Ом — 2,0 А; 453 Ом — 1,5 А; 680 Ом — 1,0 А; 1,37 кОм — 0,5 А. Не больше 0,5 C ячейки. Конец заряда — 5 % тока.\nПредел входного тока: I = 478 / R4 = 2,66 А (нужен источник на 3 А). От слабого источника ток заряда снижается сам (VBUS держится ≥ 4,3 В).\nСвободные D+/D− (зарядник только с питанием) — предел 2,66 А по R4; от порта компьютера ток меньше, 2 А заряда не будет. Сигнал CC о токе источника не учитывается.\nD+/D− идут и на зарядник (определение типа адаптера), и на выход CTRL для контроллера устройства. CE: низкий — заряд разрешён.\nTH1 — датчик на плате: заряд при ≈ 0…45 °C. Внешний датчик 10 кОм B3435 — между контактами 2 (TS) и 3 (GND) разъёма батареи, тогда TH1 не ставить.\nРазъём батареи: 1 — плюс, 2 — TS, 3 — земля датчика, 4 — минус ячейки. Датчик к минусу ячейки не подключать." (exclude_from_sim no) (at 17.78 22.86 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "019f8933-edb2-5913-a9c2-769de8971d13"))
-	(text "Защита ячейки DW01A + FS8205A: перезаряд 4,3 В, переразряд 2,4 В, ток ≈ 3 А, короткое замыкание. Минус ячейки (BM) — не земля платы.\nD1 (красный) горит — идёт заряд, мигает — ошибка; D2 (зелёный) — питание от USB в норме. Напряжение заряда 4,2 В (вывод VSET свободен).\nТолько 5 В на входе: без согласования USB PD источник больше не даст. Вывод OTG на земле — обратного питания в USB нет.\nПосле глубокого разряда ток заряда идёт через диод Q1 до восстановления DW01A — проверить нагрев Q1 на макете (условие восстановления этого DW01A по даташиту не подтверждено)." (exclude_from_sim no) (at 17.78 154.94 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "06295307-059e-5771-94b7-370e45855cea"))
+	(text "Нагрузку подключать к SYS (3,5–4,4 В), не к аккумулятору: зарядник сам делит ток источника между нагрузкой и ячейкой.\nТок заряда: I = 677 / R3. 340 Ом — 2,0 А; 453 Ом — 1,5 А; 680 Ом — 1,0 А; 1,37 кОм — 0,5 А. Не больше 0,5 C ячейки. Конец заряда — 5 % тока.\nПредел входного тока: I = 478 / R4 = 2,66 А (нужен источник на 3 А). От слабого источника ток заряда снижается сам (VBUS держится ≥ 4,3 В).\nСвободные D+/D− (зарядник только с питанием) — предел 2,66 А по R4; порт компьютера — 0,5 А, порт CDP — 1,5 А, часть нестандартных адаптеров — 1,0 А: 2 А заряда от них не будет.\nСигнал CC о токе источника не учитывается.\nD+/D− идут и на зарядник (определение типа адаптера), и на выход CTRL для контроллера устройства. CE: низкий — заряд разрешён.\nДатчик температуры обязателен и стоит на ячейке: 10 кОм B3435 между контактами 2 (TS) и 3 (GND) разъёма батареи; заряд при ≈ 0…45 °C.\nTH1 на плате не ставится: плата при 2 А нагревается на 35–60 °C и останавливала бы заряд. Без датчика заряда нет; для проверки на столе — резистор 10 кОм.\nРазъём батареи: 1 — плюс, 2 — TS, 3 — земля датчика, 4 — минус ячейки. Датчик к минусу ячейки не подключать." (exclude_from_sim no) (at 17.78 22.86 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "019f8933-edb2-5913-a9c2-769de8971d13"))
+	(text "Защита ячейки DW01A + FS8205A: перезаряд 4,3 В, переразряд 2,5 В, короткое замыкание. Минус ячейки (BM) — не земля платы.\nТок от ячейки — до 2 А гарантированно: порог DW01A 130–170 мВ на двух ключах Q1 (до 2 × 31 мОм) даёт отключение от ≈ 2,4 А (горячая плата — ≈ 1,9 А), обычно ≈ 3,5 А.\nF1 5 А в плюсе ячейки — на случай отказа защиты. Обратной полярности ячейки плата не выдерживает: проверить провода купленной ячейки до подключения (контакт 1 — плюс).\nU3 — защита от статики D+, D− и VBUS разъёма USB.\nD1 (красный) горит — идёт заряд, мигает — ошибка; D2 (зелёный) — питание от USB в норме. Напряжение заряда 4,2 В (вывод VSET свободен).\nТолько 5 В на входе: без согласования USB PD источник больше не даст. Вывод OTG на земле — обратного питания в USB нет.\nПосле глубокого разряда ток заряда идёт через диод Q1 до восстановления DW01A (2,5 В или 2,9 В по даташиту). Ячейку 2,5–2,9 В зарядник может сразу заряжать током 2 А\n  через этот диод (≈ 1,7 Вт на Q1) — проверить на макете с ячейкой 2,5–2,8 В: вывод OD и нагрев Q1." (exclude_from_sim no) (at 17.78 154.94 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "06295307-059e-5771-94b7-370e45855cea"))
 	(sheet_instances (path "/" (page "1")))
 	(embedded_fonts no)
 )
