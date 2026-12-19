@@ -6,8 +6,8 @@
 	(paper "A4")
 	(title_block
 		(title "charger-1s-usb: зарядка 1S от USB-C 5 В, до 2 А")
-		(date "2026-12-18")
-		(rev "0.4")
+		(date "2026-12-19")
+		(rev "0.5")
 		(comment 1 "Генерируется tools/schgen.py из module.py — правки вносить в module.py")
 		(comment 2 "Расчёты — docs/architecture.md, раздел 6; даташит TI SLUSDF7A (BQ25616)")
 	)
@@ -3156,6 +3156,340 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Transistor_FET:AO3401A"
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "Q"
+				(at 5.08 1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "AO3401A"
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+				(at 5.08 -1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+					(justify left)
+				)
+			)
+			(property "Datasheet" "http://www.aosmd.com/pdfs/datasheet/AO3401A.pdf"
+				(at 5.08 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Description" "-4.0A Id, -30V Vds, P-Channel MOSFET, SOT-23"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "P-Channel MOSFET"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "SOT?23*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "AO3401A_0_1"
+				(polyline
+					(pts
+						(xy 0.254 1.905)
+						(xy 0.254 -1.905)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.254 0)
+						(xy -2.54 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 2.286)
+						(xy 0.762 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 1.778)
+						(xy 3.302 1.778)
+						(xy 3.302 -1.778)
+						(xy 0.762 -1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 0.508)
+						(xy 0.762 -0.508)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 -1.27)
+						(xy 0.762 -2.286)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 1.651 0)
+					(radius 2.794)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.286 0)
+						(xy 1.27 0.381)
+						(xy 1.27 -0.381)
+						(xy 2.286 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 2.54)
+						(xy 2.54 1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.54 1.778)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(circle
+					(center 2.54 -1.778)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 -2.54)
+						(xy 2.54 0)
+						(xy 0.762 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.794 -0.508)
+						(xy 2.921 -0.381)
+						(xy 3.683 -0.381)
+						(xy 3.81 -0.254)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 3.302 -0.381)
+						(xy 2.921 0.254)
+						(xy 3.683 0.254)
+						(xy 3.302 -0.381)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "AO3401A_1_1"
+				(pin input line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "G"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 -5.08 90)
+					(length 2.54)
+					(name "S"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 5.08 270)
+					(length 2.54)
+					(name "D"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Battery_Management:DW01A"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -4780,7 +5114,24 @@
 	(wire (pts (xy 45.72 118.11) (xy 45.72 115.57)) (stroke (width 0) (type default)) (uuid "af326682-5fc7-5bf8-a83c-f414d8881cd6"))
 	(label "BATP" (at 45.72 115.57 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "af846371-1a03-5d43-8ec3-b8186f3cc3f5"))
 	(wire (pts (xy 45.72 125.73) (xy 45.72 128.27)) (stroke (width 0) (type default)) (uuid "6c1e037a-a700-5b0d-a647-b6d520f7b16f"))
-	(label "BAT" (at 45.72 128.27 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "ba6ca5a6-99f3-5fa6-b8ab-4386bc4cd2db"))
+	(label "BATF" (at 45.72 128.27 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "ba6ca5a6-99f3-5fa6-b8ab-4386bc4cd2db"))
+	(symbol (lib_id "Transistor_FET:AO3401A") (at 45.72 142.24 0) (unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "3e7239dc-76ae-5709-8287-39447fc85f9e")
+		(property "Reference" "Q2" (at 50.72 141.24 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "DMP2035U" (at 50.72 143.24 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 45.72 142.24 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 45.72 142.24 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "" (at 45.72 142.24 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "LCSC" "C110499" (at 45.72 142.24 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "charger-1s-usb" (path "/3967a252-07af-550a-be66-587cec0092ef" (reference "Q2") (unit 1))))
+	)
+	(wire (pts (xy 40.64 142.24) (xy 38.1 142.24)) (stroke (width 0) (type default)) (uuid "e2e875c5-78aa-5123-a30a-a55f4a5fe023"))
+	(label "GND" (at 38.1 142.24 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "8056464a-a534-551e-a1ca-73d42f5b1b67"))
+	(wire (pts (xy 48.26 147.32) (xy 48.26 149.86)) (stroke (width 0) (type default)) (uuid "091dd567-3c67-567e-812f-cca826ef06dc"))
+	(label "BAT" (at 48.26 149.86 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "e191ce3b-1e67-50a8-b8bf-94598ad2989b"))
+	(wire (pts (xy 48.26 137.16) (xy 48.26 134.62)) (stroke (width 0) (type default)) (uuid "0895b75c-096b-5d21-89b2-96f59502b6f1"))
+	(label "BATF" (at 48.26 134.62 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "2113286f-7640-55ad-9324-f2d7b7dde591"))
 	(symbol (lib_id "Device:R") (at 63.5 121.92 0) (unit 1)
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "673964d1-a980-5a35-9fda-0e351dfad05c")
@@ -5019,7 +5370,7 @@
 	(label "BM" (at 208.28 119.38 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "355b2618-25eb-53cc-b91b-469014ece449"))
 	(text "charger-1s-usb: зарядка одной ячейки Li-ion от USB-C 5 В, до 2 А, нагрузка работает во время зарядки" (exclude_from_sim no) (at 17.78 17.78 0) (effects (font (size 2.0 2.0)) (justify left top)) (uuid "36947bc7-7159-59ab-a7de-01962f0ccfb2"))
 	(text "Нагрузку подключать к SYS (3,5–4,4 В), не к аккумулятору: зарядник сам делит ток источника между нагрузкой и ячейкой.\nТок заряда: I = 677 / R3. 340 Ом — 2,0 А; 453 Ом — 1,5 А; 680 Ом — 1,0 А; 1,37 кОм — 0,5 А. Не больше 0,5 C ячейки. Конец заряда — 5 % тока.\nПредел входного тока: I = 478 / R4 = 2,66 А (нужен источник на 3 А). От слабого источника ток заряда снижается сам (VBUS держится ≥ 4,3 В).\nСвободные D+/D− (зарядник только с питанием) — предел 2,66 А по R4; порт компьютера — 0,5 А, порт CDP — 1,5 А, часть нестандартных адаптеров — 1,0 А: 2 А заряда от них не будет.\nСигнал CC о токе источника не учитывается.\nD+/D− идут и на зарядник (определение типа адаптера), и на выход CTRL для контроллера устройства. CE: низкий — заряд разрешён.\nДатчик температуры обязателен и стоит на ячейке: 10 кОм B3435 между контактами 2 (TS) и 3 (GND) разъёма батареи; заряд при ≈ 0…45 °C.\nTH1 на плате не ставится: плата при 2 А нагревается на 35–60 °C и останавливала бы заряд. Без датчика заряда нет; для проверки на столе — резистор 10 кОм.\nРазъём батареи: 1 — плюс, 2 — TS, 3 — земля датчика, 4 — минус ячейки. Датчик к минусу ячейки не подключать." (exclude_from_sim no) (at 17.78 22.86 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "019f8933-edb2-5913-a9c2-769de8971d13"))
-	(text "Защита ячейки DW01A + FS8205A: перезаряд 4,3 В, переразряд 2,5 В, короткое замыкание. Минус ячейки (BM) — не земля платы.\nТок от ячейки — до 2 А гарантированно: порог DW01A 130–170 мВ на двух ключах Q1 (до 2 × 31 мОм) даёт отключение от ≈ 2,4 А (горячая плата — ≈ 1,9 А), обычно ≈ 3,5 А.\nF1 5 А в плюсе ячейки — на случай отказа защиты. Обратной полярности ячейки плата не выдерживает: проверить провода купленной ячейки до подключения (контакт 1 — плюс).\nU3 — защита от статики D+, D− и VBUS разъёма USB.\nD1 (красный) горит — идёт заряд, мигает — ошибка; D2 (зелёный) — питание от USB в норме. Напряжение заряда 4,2 В (вывод VSET свободен).\nТолько 5 В на входе: без согласования USB PD источник больше не даст. Вывод OTG на земле — обратного питания в USB нет.\nПосле глубокого разряда ток заряда идёт через диод Q1 до восстановления DW01A (2,5 В или 2,9 В по даташиту). Ячейку 2,5–2,9 В зарядник может сразу заряжать током 2 А\n  через этот диод (≈ 1,7 Вт на Q1) — проверить на макете с ячейкой 2,5–2,8 В: вывод OD и нагрев Q1." (exclude_from_sim no) (at 17.78 154.94 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "06295307-059e-5771-94b7-370e45855cea"))
+	(text "Защита ячейки DW01A + FS8205A: перезаряд 4,3 В, переразряд 2,5 В, короткое замыкание. Минус ячейки (BM) — не земля платы.\nТок от ячейки — до 2 А гарантированно: порог DW01A 130–170 мВ на двух ключах Q1 (до 2 × 31 мОм) даёт отключение от ≈ 2,4 А (горячая плата — ≈ 1,9 А), обычно ≈ 3,5 А.\nF1 5 А в плюсе ячейки — на случай отказа защиты. Q2 (p-канал, затвор на земле) — защита от перепутанной полярности ячейки: ток не идёт, плата цела.\nQ2: 27 мОм при 2 А (≈ 0,1 Вт); ячейку разряженную ниже ≈ 1,5 В плата не зарядит (Q2 не открыт) — такая ячейка всё равно негодна.\nU3 — защита от статики D+, D− и VBUS разъёма USB.\nD1 (красный) горит — идёт заряд, мигает — ошибка; D2 (зелёный) — питание от USB в норме. Напряжение заряда 4,2 В (вывод VSET свободен).\nТолько 5 В на входе: без согласования USB PD источник больше не даст. Вывод OTG на земле — обратного питания в USB нет.\nПосле глубокого разряда ток заряда идёт через диод Q1 до восстановления DW01A (2,5 В или 2,9 В по даташиту). Ячейку 2,5–2,9 В зарядник может сразу заряжать током 2 А\n  через этот диод (≈ 1,7 Вт на Q1) — проверить на макете с ячейкой 2,5–2,8 В: вывод OD и нагрев Q1." (exclude_from_sim no) (at 17.78 154.94 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "06295307-059e-5771-94b7-370e45855cea"))
 	(sheet_instances (path "/" (page "1")))
 	(embedded_fonts no)
 )

@@ -1,14 +1,14 @@
 """charger-1s-usb: 1-cell Li-ion charger from USB-C 5 V, up to 2 A, with power path (load runs while charging).
 
 BQ25616 (TI): standalone 1.5 MHz buck charger, NVDC power path - the load is fed from SYS, not from the cell.
-Cell protection DW01A + FS8205A in the cell minus, fuse F1 in the cell plus, USB ESD array U3.  Values checked against TI SLUSDF7A (docs/architecture.md, 6).
+Cell protection DW01A + FS8205A in the cell minus, fuse F1 and reverse-cell P-FET Q2 in the cell plus, USB ESD array U3.  Values checked against TI SLUSDF7A (docs/architecture.md, 6).
 """
 from kit import LIB, C0603, C0805, R0603, HDR3, TP15, TPX, NOBOM, SIDE, c, flag, r
 
 NAME = "charger-1s-usb"
 TITLE = "charger-1s-usb: зарядка 1S от USB-C 5 В, до 2 А"
-REV = "0.4"
-DATE = "2026-12-18"
+REV = "0.5"
+DATE = "2026-12-19"
 SOURCE = "Расчёты — docs/architecture.md, раздел 6; даташит TI SLUSDF7A (BQ25616)"
 
 HDR6 = "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical"
@@ -69,7 +69,11 @@ PARTS = [
     ("J2", "Connector_Generic:Conn_01x04", "BATTERY", XH4, "C144395", 26, 104, 0,
      {"1": "BATP", "2": "TS", "3": "GND", "4": "BM"}, {}),
     ("F1", "Device:Fuse", "5A 0466005", "Fuse:Fuse_1206_3216Metric", "C57525", 36, 96, 0,
-     {"1": "BATP", "2": "BAT"}, SIDE),
+     {"1": "BATP", "2": "BATF"}, SIDE),
+    # reverse-cell protection: P-FET in the cell plus, gate to ground.  Reversed cell: BAT can only fall to GND - 0.6 V
+    # (U1 substrate diode), so Vgs > 0 and the body diode is reversed - no current.  Normal: Vgs = -Vcell, 27 mOhm.
+    ("Q2", "Transistor_FET:AO3401A", "DMP2035U", "Package_TO_SOT_SMD:SOT-23", "C110499", 36, 112, 0,
+     {"1": "GND", "2": "BAT", "3": "BATF"}, {"ref_at": (5.0, -1.0, "left"), "val_at": (5.0, 1.0, "left")}),
     r("R10", "100", "C25076", 50, 96, "BAT", "VDD_P"),
     c("C9", "100nF 50V", "C307331", 60, 96, "VDD_P", "BM"),
     ("U2", "Battery_Management:DW01A", "DW01A", SOT236, "C351410", 78, 104, 0,
@@ -109,7 +113,8 @@ NOTES = [
     (14, 122, 1.27,
      "Защита ячейки DW01A + FS8205A: перезаряд 4,3 В, переразряд 2,5 В, короткое замыкание. Минус ячейки (BM) — не земля платы.\n"
      "Ток от ячейки — до 2 А гарантированно: порог DW01A 130–170 мВ на двух ключах Q1 (до 2 × 31 мОм) даёт отключение от ≈ 2,4 А (горячая плата — ≈ 1,9 А), обычно ≈ 3,5 А.\n"
-     "F1 5 А в плюсе ячейки — на случай отказа защиты. Обратной полярности ячейки плата не выдерживает: проверить провода купленной ячейки до подключения (контакт 1 — плюс).\n"
+     "F1 5 А в плюсе ячейки — на случай отказа защиты. Q2 (p-канал, затвор на земле) — защита от перепутанной полярности ячейки: ток не идёт, плата цела.\n"
+     "Q2: 27 мОм при 2 А (≈ 0,1 Вт); ячейку разряженную ниже ≈ 1,5 В плата не зарядит (Q2 не открыт) — такая ячейка всё равно негодна.\n"
      "U3 — защита от статики D+, D− и VBUS разъёма USB.\n"
      "D1 (красный) горит — идёт заряд, мигает — ошибка; D2 (зелёный) — питание от USB в норме. Напряжение заряда 4,2 В (вывод VSET свободен).\n"
      "Только 5 В на входе: без согласования USB PD источник больше не даст. Вывод OTG на земле — обратного питания в USB нет.\n"

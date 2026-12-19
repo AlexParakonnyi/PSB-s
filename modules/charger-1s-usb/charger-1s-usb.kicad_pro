@@ -337,6 +337,10 @@
       },
       {
         "netclass": "Power",
+        "pattern": "/BATF"
+      },
+      {
+        "netclass": "Power",
         "pattern": "/BM"
       }
     ]

@@ -8,8 +8,8 @@ from kit import LIB, C0402, R0603, R0805, R1206, C0603, C0805, C1206, TP15, TPX,
 
 NAME = "charger-dc"
 TITLE = "charger-dc: зарядка 2S–4S от блока 12–24 В, 2 А"
-REV = "0.4"
-DATE = "2026-12-18"
+REV = "0.5"
+DATE = "2026-12-19"
 SOURCE = "Расчёты — docs/architecture.md, раздел 6; даташит TI SLUS892D (BQ24610)"
 PAPER = "A3"
 
@@ -78,7 +78,7 @@ PARTS = [
     rr("R9", "6.49k", "C140077", 62, 78, "ISET2", "GND"),
     rr("R10", "100k", R100K, 76, 78, "VREF", "ACSET"),
     rr("R11", "22.1k", "C25961", 88, 78, "ACSET", "GND"),
-    cc("C8", "1uF 50V", C1U, 102, 78, "VREF", "GND"),
+    c("C8", "1uF 25V", "C52923", 102, 78, "VREF", "GND"),          # 0402 right under pin 10 (VREF 3.3 V)
     rr("R12", "10k", "C25804", 114, 78, "VREF", "CE"),
     # ---- temperature window, safety timer -----------------------------------------------------------------
     rr("R13", "9.31k", "C23126", 24, 100, "VREF", "TSN"),
