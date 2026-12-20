@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "pcb-modules")(type "KiCad")(uri "${KIPRJMOD}/../../lib/pcb-modules.pretty")(options "")(descr "PCB-Modules: shared footprints"))
+)
