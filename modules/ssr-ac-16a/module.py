@@ -8,8 +8,8 @@ from kit import LIB, R0603, R0805, R1206, TP15, TPX, NOBOM, SIDE, FET, flag, r
 
 NAME = "ssr-ac-16a"
 TITLE = "ssr-ac-16a: канал сети 110–120 В до 1 кВт, включение в нуле"
-REV = "0.2"
-DATE = "2026-12-07"
+REV = "0.3"
+DATE = "2026-12-19"
 SOURCE = "Расчёты — docs/architecture.md, разделы 3.3 и 4; сертификация — docs/certification-canada.md"
 
 HDR4 = "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical"
@@ -57,7 +57,7 @@ PARTS = [
      {"1": "LOAD", "2": "N"}, {}),
     # ---- mains input: fuse first, varistor after the fuse -------------------------------------------------
     ("J2", "Connector:Screw_Terminal_01x02", "AC IN", TB2, TB_LCSC, 150, 96, 0,
-     {"1": "L", "2": "N"}, {}),
+     {"1": "N", "2": "L"}, {}),                       # pin order: N of both terminals side by side on the board
     ("F1", "Device:Fuse", "F8A 250V 5x20", f"{LIB}:Fuseholder_5x20mm_XFCN_BLX-A_P22.30mm", "C41371862", 170, 96, 90,
      {"1": "L", "2": "L_F"}, {}),
     ("RV1", "Device:Varistor", "14D241K", "Varistor:RV_Disc_D15.5mm_W4.6mm_P7.5mm", "C49072887", 186, 96, 0,

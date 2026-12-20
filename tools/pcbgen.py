@@ -22,6 +22,7 @@ board.py (only SIZE and PLACE are required):
     BOTTOM = {"TP1": (5.0, 5.0, 0)}          bottom side
     EXTRA = [("H1", "MountingHole:MountingHole_3.2mm_M3", 3.5, 3.5, 0)]   footprints that are not in the schematic
     OVERHANG = {"J1"}                        parts allowed to cross the board edge (connectors)
+    OVER_SLOT = {"U1"}                       parts allowed above a slot (isolation slot under an optocoupler)
     CUTOUTS = [(x0, y0, x1, y1)]             slots milled inside the board (mains isolation)
     CLASSES = {"Power": (0.5, ["VIN", "VOUT"])}     net class: track width, nets
     DEFAULT = (0.2, 0.2)                     default track width, clearance
@@ -34,6 +35,7 @@ board.py (only SIZE and PLACE are required):
                                              like "FB", "FIn1"), bans (t tracks, v vias, z fills, f footprints,
                                              p pads).  Mains creepage areas must use "*".
     TEXTS = [("sw-dc 0.1", 20.0, 2.0, "F", 1.0)]     silkscreen: text, x, y, side F/B, size
+    SILK = [("F", 0.2, [(x0, y0), (x1, y1), ...])]   silkscreen polyline (open): side F/B, width, points
     SOLID_PADS = {"Q1.2"}                    pads joined to pours without thermal reliefs
     EDGE = 0.3                               courtyard-to-edge margin for the placement check
 """
@@ -215,8 +217,8 @@ def netclasses(c, names):
     json.dump(pro, open(path, "w", encoding="utf-8", newline="\n"), indent=2, ensure_ascii=False)
 
 
-def segs(c, board, pts, layer=pcbnew.Edge_Cuts, width=0.05):
-    for a, b in zip(pts, pts[1:] + pts[:1]):
+def segs(c, board, pts, layer=pcbnew.Edge_Cuts, width=0.05, closed=True):
+    for a, b in zip(pts, pts[1:] + pts[:1] if closed else pts[1:]):
         s = pcbnew.PCB_SHAPE(board)
         s.SetShape(pcbnew.SHAPE_T_SEGMENT)
         s.SetStart(c.K(*a))
@@ -455,6 +457,8 @@ def build(c):
         rule_area(c, board, name, box(r), lays, bans)
     for s, x, y, side, size in c.get("TEXTS", []):
         text(c, board, s, x, y, side, size)
+    for side, width, pts in c.get("SILK", []):
+        segs(c, board, pts, pcbnew.F_SilkS if side == "F" else pcbnew.B_SilkS, width, closed=False)
     nt, nv = add_copper(c, board)
     board.SetModified()
     pcbnew.SaveBoard(c.pcb, board)
@@ -507,7 +511,7 @@ def check_place(c, board):
         if ref not in over and (r[0] < edge or r[1] < edge or r[2] > c.w - edge or r[3] > c.h - edge):
             bad.append(f"{ref}: зона детали {r} ближе {edge} мм к краю платы {c.w} × {c.h}")
         for k in c.get("CUTOUTS", []):
-            if overlap(r, k):
+            if overlap(r, k) and ref not in c.get("OVER_SLOT", set()):
                 bad.append(f"{ref}: зона детали {r} над прорезью {k}")
     for i, (ra, la, a, ta) in enumerate(rects):
         for rb, lb, b, tb in rects[i + 1:]:
