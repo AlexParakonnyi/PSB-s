@@ -3,8 +3,9 @@
     python -X utf8 tools/gallery.py [module ...]        # all modules by default
 
 Schematics are exported without the drawing sheet, cropped to their content and put on a white background
-(GitHub shows transparent SVG on a dark page otherwise).  The crop is measured on a headless Edge screenshot.
-Needs Pillow, KiCad 10 and Microsoft Edge.  Boards are rendered only for modules that have a .kicad_pcb.
+(GitHub shows transparent SVG on a dark page otherwise).  The crop is measured on a headless browser screenshot.
+Needs Pillow, KiCad 10 and Google Chrome or Microsoft Edge (Edge with startup boost running ignores --headless).
+Boards are rendered only for modules that have a .kicad_pcb.
 """
 import glob
 import os
@@ -18,7 +19,8 @@ from PIL import Image, ImageChops
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "images")
 CLI = r"C:\Program Files\KiCad\10.0\bin\kicad-cli.exe"
-EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
+BROWSER = next(p for p in (r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+                            r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe") if os.path.exists(p))
 PX = 6                                     # screenshot pixels per millimetre
 ZOOM = {"buck-boost": "0.5"}               # camera of the iso view: small boards with tall headers need more room
 MARGIN = 4                                 # mm of white around the drawing
@@ -48,7 +50,7 @@ def schematic(name, prj):
         with open(page, "w", encoding="utf-8") as f:
             f.write(f"<meta charset=utf-8><style>body{{margin:0;background:#fff}}svg{{display:block;width:{w * PX}px;"
                     f"height:{h * PX}px}}</style>{body}")
-        run(EDGE, "--headless", "--disable-gpu", "--hide-scrollbars", f"--user-data-dir={tmp}\\profile",
+        run(BROWSER, "--headless=new", "--disable-gpu", "--hide-scrollbars", f"--user-data-dir={tmp}\\profile",
             f"--window-size={int(w * PX)},{int(h * PX)}", f"--screenshot={shot}", "file:///" + page.replace("\\", "/"))
         with Image.open(shot) as im:
             x0, y0, x1, y1 = (v / PX for v in crop(im, MARGIN * PX))
